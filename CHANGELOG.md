@@ -1,3 +1,13 @@
+## 0.1.1
+
+### Breaking Changes
+
+* Require Flutter 3.50.0 and Dart 3.14.0.
+
+### Added
+
+* Add Android intent operations and resolved activity metadata with defaults for other platforms.
+
 ## 0.1.0
 
 Added isAppInstalledByScheme, isAppInstalledByPackageName, launchAppByScheme, launchAppByPackageName methods.

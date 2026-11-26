@@ -5,16 +5,14 @@ import 'package:equatable/equatable.dart';
 /// This class encapsulates the parameters that can be used to build an
 /// Android Intent, allowing for the specification of various intent
 /// properties such as action, flags, category, data, and additional
-/// arguments. It ensures that at least one of the action or component
-/// name is provided to create a valid intent.
+/// arguments. Supply an action or a component name for dispatch.
 ///
 /// See [Android Intents](https://developer.android.com/reference/android/content/Intent.html)
 /// for more information on how to use Intents.
 class AndroidIntentOption extends Equatable {
   /// Creates an instance of [AndroidIntentOption] with the specified parameters.
   ///
-  /// The constructor requires at least one of [action] or [componentName] to be
-  /// provided to ensure a valid intent configuration. The other parameters allow
+  /// The DeeplinkX facade validates [action] and [componentName] before dispatch. The other parameters allow
   /// for customization of the intent's behavior and data.
   ///
   /// [action] refers to the action to be performed by the intent.
@@ -36,7 +34,7 @@ class AndroidIntentOption extends Equatable {
     this.package,
     this.componentName,
     this.type,
-  }) : assert(action != null || componentName != null, 'action or component (or both) must be specified');
+  });
 
   @override
   List<Object?> get props => [action, flags, category, data, arguments, arrayArguments, package, componentName, type];

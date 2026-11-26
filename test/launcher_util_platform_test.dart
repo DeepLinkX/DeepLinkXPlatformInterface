@@ -29,7 +29,7 @@ void main() {
   group('LauncherUtilPlatformInterface', () {
     test('launchUrl delegates to platform implementation', () async {
       final testUri = Uri.parse('https://example.com');
-      when(() => mockPlatform.launchUrl(testUri)).thenAnswer((final _) async => true);
+      when(() => mockPlatform.launchUrl(testUri)).thenAnswer((_) async => true);
 
       final result = await LauncherUtilPlatform.instance.launchUrl(testUri);
 
@@ -42,7 +42,7 @@ void main() {
         action: 'android.intent.action.VIEW',
         data: 'https://example.com',
       );
-      when(() => mockPlatform.launchIntent(testOptions)).thenAnswer((final _) async {});
+      when(() => mockPlatform.launchIntent(testOptions)).thenAnswer((_) async {});
 
       await LauncherUtilPlatform.instance.launchIntent(testOptions);
 
@@ -51,7 +51,7 @@ void main() {
 
     test('launchAppByPackageName delegates to platform implementation', () async {
       const testPackage = 'com.example.app';
-      when(() => mockPlatform.launchAppByPackageName(testPackage)).thenAnswer((final _) async => true);
+      when(() => mockPlatform.launchAppByPackageName(testPackage)).thenAnswer((_) async => true);
 
       await LauncherUtilPlatform.instance.launchAppByPackageName(testPackage);
 
@@ -60,7 +60,7 @@ void main() {
 
     test('launchAppByScheme delegates to platform implementation', () async {
       const testScheme = 'myapp://';
-      when(() => mockPlatform.launchAppByScheme(testScheme)).thenAnswer((final _) async => true);
+      when(() => mockPlatform.launchAppByScheme(testScheme)).thenAnswer((_) async => true);
 
       await LauncherUtilPlatform.instance.launchAppByScheme(testScheme);
 
@@ -69,7 +69,7 @@ void main() {
 
     test('isAppInstalledByPackageName delegates to platform implementation', () async {
       const testPackage = 'com.example.app';
-      when(() => mockPlatform.isAppInstalledByPackageName(testPackage)).thenAnswer((final _) async => true);
+      when(() => mockPlatform.isAppInstalledByPackageName(testPackage)).thenAnswer((_) async => true);
 
       final result = await LauncherUtilPlatform.instance.isAppInstalledByPackageName(testPackage);
 
@@ -79,7 +79,7 @@ void main() {
 
     test('isAppInstalledByScheme delegates to platform implementation', () async {
       const testScheme = 'myapp://';
-      when(() => mockPlatform.isAppInstalledByScheme(testScheme)).thenAnswer((final _) async => true);
+      when(() => mockPlatform.isAppInstalledByScheme(testScheme)).thenAnswer((_) async => true);
 
       final result = await LauncherUtilPlatform.instance.isAppInstalledByScheme(testScheme);
 

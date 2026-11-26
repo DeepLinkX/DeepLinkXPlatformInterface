@@ -1,5 +1,6 @@
 import 'package:deeplink_x_platform_interface/src/launcher_util/launcher_util_platform_fallback.dart';
 import 'package:deeplink_x_platform_interface/src/models/android_intent_option.dart';
+import 'package:deeplink_x_platform_interface/src/models/android_resolved_activity.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 /// An abstract class that defines the interface for platform-specific
@@ -34,7 +35,7 @@ abstract class LauncherUtilPlatform extends PlatformInterface {
   /// Platform-specific implementations should set this with their own
   /// platform-specific class that extends [LauncherUtilPlatform] when
   /// they register themselves.
-  static set instance(final LauncherUtilPlatform instance) {
+  static set instance(LauncherUtilPlatform instance) {
     PlatformInterface.verifyToken(instance, _token);
     _instance = instance;
   }
@@ -43,35 +44,55 @@ abstract class LauncherUtilPlatform extends PlatformInterface {
   ///
   /// Returns a [Future] that resolves to a boolean indicating whether the
   /// launch was successful.
-  Future<bool> launchUrl(final Uri uri);
+  Future<bool> launchUrl(Uri uri);
 
   /// Launches an Android intent (Android-only).
   ///
-  /// This method is a no-op or falls back on other platforms that do not
-  /// support intents.
-  Future<void> launchIntent(final AndroidIntentOption options);
+  /// Implementations without an Android intent handler throw [UnimplementedError].
+  Future<void> launchIntent(AndroidIntentOption options);
+
+  /// Android-only launchChooser operation.
+  Future<void> launchChooser(AndroidIntentOption options, String title) async =>
+      throw UnsupportedError('Android intent operation');
+
+  /// Android-only canResolveActivity operation.
+  Future<bool?> canResolveActivity(AndroidIntentOption options) async =>
+      throw UnsupportedError('Android intent operation');
+
+  /// Android-only getResolvedActivity operation.
+  Future<AndroidResolvedActivity?> getResolvedActivity(AndroidIntentOption options) async =>
+      throw UnsupportedError('Android intent operation');
+
+  /// Android-only parseAndLaunch operation.
+  Future<void> parseAndLaunch(String uri) async => throw UnsupportedError('Android intent operation');
+
+  /// Android-only sendBroadcast operation.
+  Future<void> sendBroadcast(AndroidIntentOption options) async => throw UnsupportedError('Android intent operation');
+
+  /// Android-only sendService operation.
+  Future<void> sendService(AndroidIntentOption options) async => throw UnsupportedError('Android intent operation');
 
   /// Launches an app by its package name.
   ///
   /// Returns a [Future] that resolves to a boolean indicating whether the
   /// operation was successful.
-  Future<bool> launchAppByPackageName(final String packageName);
+  Future<bool> launchAppByPackageName(String packageName);
 
   /// Launches an app by its scheme.
   ///
   /// Returns a [Future] that resolves to a boolean indicating whether the
   /// operation was successful.
-  Future<bool> launchAppByScheme(final String scheme);
+  Future<bool> launchAppByScheme(String scheme);
 
   /// Checks if an app is installed by its package name.
   ///
   /// Returns a [Future] that resolves to a boolean indicating whether the
   /// specified app is installed on the device.
-  Future<bool> isAppInstalledByPackageName(final String packageName);
+  Future<bool> isAppInstalledByPackageName(String packageName);
 
   /// Checks if an app is installed by its scheme.
   ///
   /// Returns a [Future] that resolves to a boolean indicating whether the
   /// specified app is installed on the device.
-  Future<bool> isAppInstalledByScheme(final String scheme);
+  Future<bool> isAppInstalledByScheme(String scheme);
 }
