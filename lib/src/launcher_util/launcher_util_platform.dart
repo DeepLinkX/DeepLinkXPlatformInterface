@@ -46,6 +46,12 @@ abstract class LauncherUtilPlatform extends PlatformInterface {
   /// launch was successful.
   Future<bool> launchUrl(Uri uri);
 
+  /// Opens [uri] only if a native application can handle it without a browser.
+  ///
+  /// Android implementations must target [packageName]. Other platforms
+  /// decline the request unless they support a native-only launch mode.
+  Future<bool> launchNativeUrl(Uri uri, {String? packageName}) async => false;
+
   /// Launches an Android intent (Android-only).
   ///
   /// Implementations without an Android intent handler throw [UnimplementedError].

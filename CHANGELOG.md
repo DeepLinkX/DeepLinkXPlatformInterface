@@ -1,3 +1,9 @@
+## 0.1.2
+
+### Added
+
+* Add `launchNativeUrl` with a default that declines HTTP and HTTPS links when native-only handling is unavailable.
+
 ## 0.1.1
 
 ### Breaking Changes

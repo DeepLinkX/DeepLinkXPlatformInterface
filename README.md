@@ -14,4 +14,6 @@ platform-specific behavior, and when you register your plugin, set the default
 `LauncherUtilPlatform` by calling
 `LauncherUtilPlatform.instance = MyPlatformLauncherUtil()`.
 
-Version 0.1.1 requires Flutter 3.50.0 and Dart 3.14.0. Extend `LauncherUtilPlatform` to inherit the Android-only intent defaults. Applications access launch results and Android intent operations through [deeplink_x](https://pub.dev/packages/deeplink_x).
+Version 0.1.2 requires Flutter 3.50.0 and Dart 3.14.0. Extend `LauncherUtilPlatform` to inherit the Android-only intent defaults. Applications access launch results and Android intent operations through [deeplink_x](https://pub.dev/packages/deeplink_x).
+
+Add `launchNativeUrl` with a default that declines HTTP and HTTPS links when native-only handling is unavailable.

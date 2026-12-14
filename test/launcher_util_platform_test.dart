@@ -26,6 +26,10 @@ void main() {
     );
   });
 
+  test('native links are declined by default', () async {
+    expect(await LauncherUtilPlatformFallback().launchNativeUrl(Uri.https('example.org')), isFalse);
+  });
+
   group('LauncherUtilPlatformInterface', () {
     test('launchUrl delegates to platform implementation', () async {
       final testUri = Uri.parse('https://example.com');
