@@ -17,6 +17,27 @@ void main() {
     }
   });
 
+  test('intent equality compares nested extras and flags by value', () {
+    AndroidIntentOption request(String label) => AndroidIntentOption(
+      action: 'android.intent.action.VIEW',
+      flags: const [1, 2],
+      arguments: {
+        'label': label,
+        'metadata': const {'count': 3},
+      },
+      arrayArguments: const {
+        'ids': [1, 2],
+      },
+    );
+
+    final first = request('map');
+    final second = request('map');
+    expect(first, second);
+    expect(first.hashCode, second.hashCode);
+    expect(first, isNot(request('place')));
+    expect(first.toString(), contains('AndroidIntentOption'));
+  });
+
   test('intent values preserve their target, extras and resolved metadata', () {
     const options = AndroidIntentOption(action: 'view', package: 'one');
     expect(options, const AndroidIntentOption(action: 'view', package: 'one'));

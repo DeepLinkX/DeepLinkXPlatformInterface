@@ -8,6 +8,10 @@
 
 * Add Android intent operations and resolved activity metadata with defaults for other platforms.
 
+### Changed
+
+* Support Equatable 2.0.5 through 3.x for Android intent options.
+
 ## 0.1.0
 
 Added isAppInstalledByScheme, isAppInstalledByPackageName, launchAppByScheme, launchAppByPackageName methods.
