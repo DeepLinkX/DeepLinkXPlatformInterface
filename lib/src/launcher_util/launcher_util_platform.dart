@@ -23,6 +23,9 @@ abstract class LauncherUtilPlatform extends PlatformInterface {
   /// used by platform-specific implementations of the launcher utilities.
   LauncherUtilPlatform() : super(token: _token);
 
+  /// Returns the running application's Android ID, or null when unavailable.
+  Future<String?> currentApplicationId() async => null;
+
   static final Object _token = Object();
 
   static LauncherUtilPlatform _instance = LauncherUtilPlatformFallback();

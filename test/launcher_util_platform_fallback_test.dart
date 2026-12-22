@@ -9,6 +9,10 @@ void main() {
     fallbackImplementation = LauncherUtilPlatformFallback();
   });
 
+  test('host identity is optional on unsupported platforms', () async {
+    expect(await fallbackImplementation.currentApplicationId(), isNull);
+  });
+
   group('LauncherUtilPlatformInterfaceFallback', () {
     test('launchUrl throws UnimplementedError', () async {
       final testUri = Uri.parse('https://example.com');
