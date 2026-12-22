@@ -26,6 +26,14 @@ void main() {
     );
   });
 
+  test('current application ID follows the registered platform', () async {
+    when(mockPlatform.currentApplicationId).thenAnswer((_) async => 'app.example.debug');
+    expect(await LauncherUtilPlatform.instance.currentApplicationId(), 'app.example.debug');
+    verify(mockPlatform.currentApplicationId).called(1);
+    LauncherUtilPlatform.instance = LauncherUtilPlatformFallback();
+    expect(await LauncherUtilPlatform.instance.currentApplicationId(), isNull);
+  });
+
   test('native links are declined by default', () async {
     expect(await LauncherUtilPlatformFallback().launchNativeUrl(Uri.https('example.org')), isFalse);
   });
