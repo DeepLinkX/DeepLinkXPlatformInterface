@@ -1,3 +1,9 @@
+## 0.1.3
+
+### Added
+
+* Expose optional host application ID lookup.
+
 ## 0.1.2
 
 ### Added

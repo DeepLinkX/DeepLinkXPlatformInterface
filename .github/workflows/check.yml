@@ -21,7 +21,21 @@ jobs:
       - run: flutter analyze
       - run: flutter test --coverage
       - name: Check Dart line coverage
-        run: awk -F '[,:]' '/^DA:/ {lines++; if ($3 == 0) missed++} END {exit (lines == 0 || missed > 0)}' coverage/lcov.info
+        run: |
+          awk -F '[,:]' '
+            /^SF:/ { source = substr($0,4) }
+            /^DA:/ {
+              lines++
+              if ($3 == 0) {
+                print "Uncovered: " source ":" $2
+                missed++
+              }
+            }
+            END {
+              printf "%d of %d lines covered\n", lines - missed, lines
+              exit (lines == 0 || missed > 0)
+            }
+          ' coverage/lcov.info
       - name: Test the minimum supported Equatable version
         run: |
           flutter pub downgrade equatable

@@ -42,7 +42,9 @@ void main() {
     const options = AndroidIntentOption(action: 'view', package: 'one');
     expect(options, const AndroidIntentOption(action: 'view', package: 'one'));
     expect(options, isNot(const AndroidIntentOption(action: 'view', package: 'two')));
-    const activity = AndroidResolvedActivity(appName: 'Maps', packageName: 'maps', activityName: 'Main');
+    AndroidResolvedActivity resolved(String packageName) =>
+        AndroidResolvedActivity(appName: 'Maps', packageName: packageName, activityName: 'Main');
+    final activity = resolved('maps');
     expect([activity.appName, activity.packageName, activity.activityName], ['Maps', 'maps', 'Main']);
   });
 }
